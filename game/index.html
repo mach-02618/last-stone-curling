@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Stone Steals the House — sweep, curl, takeout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="scoreboard">
+    <div class="title-block">
+      <h1>LAST STONE <span>STEALS THE HOUSE</span></h1>
+      <p>sweep · curl · takeout</p>
+    </div>
+    <div class="team-score ember">
+      <span class="team-name">● EMBER <em id="hammer-ember" class="hammer" title="Hammer: throws last">HAMMER</em></span>
+      <strong id="score-ember">0</strong>
+      <span class="pips" id="pips-ember"></span>
+    </div>
+    <div class="end-block">
+      <span id="end-label">END 1 / 4</span>
+      <span id="turn-label">Ember to throw</span>
+    </div>
+    <div class="team-score glacier">
+      <span class="team-name">● GLACIER <em id="hammer-glacier" class="hammer" title="Hammer: throws last">HAMMER</em></span>
+      <strong id="score-glacier">0</strong>
+      <span class="pips" id="pips-glacier"></span>
+    </div>
+    <div class="badges" title="Deterministic physics: seed + throw log reproduce the match">
+      <span>seed <b id="badge-seed">—</b></span>
+      <span>replay <b id="badge-hash">—</b></span>
+      <span>physics <b id="badge-steps">0</b> steps</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="rink-wrap">
+      <canvas id="rink" width="952" height="500"></canvas>
+      <div id="demo-banner" hidden>DEMO MATCH — press any key or click to take the hammer</div>
+      <div id="settlement" class="overlay" hidden>
+        <h2 id="settlement-title">End 1</h2>
+        <p id="settlement-line"></p>
+        <ol id="settlement-distances"></ol>
+        <p id="settlement-hammer"></p>
+        <button id="settlement-next" type="button">Next end →</button>
+      </div>
+      <div id="help" class="overlay" hidden>
+        <h2>How to steal the house</h2>
+        <ul>
+          <li><b>Aim</b> with the mouse (← → for fine aim). The dotted line is the true simulated path, curl included.</li>
+          <li><b>Weight</b> with ↑ ↓ or the wheel: ~38 guard, ~50 draw to the button, 78+ takeout.</li>
+          <li><b>Turn</b> with Q / E: the stone curls toward its turn, most as it slows.</li>
+          <li><b>Deliver</b> with Space or the button — or drag back on the ice and release.</li>
+          <li><b>Sweep</b> by holding Space / mouse while your stone slides: friction −45%, curl held to 18%. Sweep to carry a draw in, or to hold a takeout straight.</li>
+          <li>Closest stone to the button scores 1 point per stone nearer than the opponent's best. Blank end: hammer stays. Scoring team gives up the hammer.</li>
+          <li>C camera · P pause · M mute · R restart · H help</li>
+        </ul>
+        <button id="help-close" type="button">Back to the ice</button>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <h2 id="shot-title">Your shot</h2>
+      <p id="shot-call">Draw to the button, or guard the centre?</p>
+      <label class="control">
+        <span>Weight <b id="weight-value">50</b> <em id="weight-label">draw weight</em></span>
+        <input id="weight" type="range" min="5" max="100" step="0.5" value="50">
+        <span class="scale"><i>guard 38</i><i>draw 50</i><i>takeout 82</i></span>
+      </label>
+      <label class="control">
+        <span>Turn <b id="spin-value">in-turn</b></span>
+        <input id="spin" type="range" min="-1" max="1" step="0.1" value="0.8">
+        <span class="scale"><i>◀ curls left</i><i>curls right ▶</i></span>
+      </label>
+      <div class="aim-readout">Aim <b id="aim-value">button</b> · projected stop <b id="stop-value">—</b></div>
+      <button id="deliver" type="button">Deliver stone ⏎</button>
+      <button id="sweep" type="button" disabled>Hold to SWEEP</button>
+      <div class="row">
+        <button id="camera" type="button">House cam (C)</button>
+        <button id="pause" type="button">Pause (P)</button>
+      </div>
+      <div class="row">
+        <button id="help-btn" type="button">Help (H)</button>
+        <button id="mute" type="button">Sound on (M)</button>
+      </div>
+      <div class="row">
+        <button id="restart" type="button">Restart (R)</button>
+        <button id="new-seed" type="button">New seed</button>
+      </div>
+      <h3>Skip's notebook</h3>
+      <ol id="log"></ol>
+    </aside>
+  </main>
+
+  <footer>
+    <span><b>Scoring:</b> closest stone wins the end — 1 pt for every stone nearer the button than the opponent's best · blank end keeps the hammer · 6 stones each, 4 ends</span>
+    <span class="keys">mouse aim · ↑↓ weight · Q/E turn · Space deliver + hold to sweep · C/P/H/M/R</span>
+  </footer>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
